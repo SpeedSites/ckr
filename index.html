@@ -6,9 +6,6 @@
   <title>CKR Roofing &amp; Repair | Metal &amp; Asphalt Roofing in New Glasgow &amp; Pictou County, NS</title>
   <meta name="description" content="CKR Roofing &amp; Repair in Linacy / New Glasgow, NS — Roofing Done Right. Quality Built to Last. 50+ 5-Star Reviews, BBB A+ Rated, 24/7 Emergency Roof Repairs, Metal &amp; Asphalt Roofing across New Glasgow, Stellarton, Westville, Pictou, Trenton, Truro &amp; Antigonish." />
 
-  <!-- Google Primary Site (Canonical) Tag -->
-  <link rel="canonical" href="PASTE_LIVE_SITE_URL_HERE" />
-
   <!-- Standard Favicon & Apple Touch Icon -->
   <link rel="icon" type="image/jpeg" href="photo1.jpg" />
   <link rel="apple-touch-icon" href="photo1.jpg" />
@@ -781,12 +778,15 @@
       </div>
     </div>
   </section>
-
+   
   <footer>
     <div class="container">
-      &copy; 2026 CKR Roofing &amp; Repair • Linacy / New Glasgow, Nova Scotia • <a href="mailto:ckr.roofing.repairs@gmail.com">ckr.roofing.repairs@gmail.com</a>
+      &copy; <span id="year">2026</span> CKR Roofing &amp; Repair • Linacy / New Glasgow, Nova Scotia • <a href="mailto:ckr.roofing.repairs@gmail.com">ckr.roofing.repairs@gmail.com</a>
     </div>
   </footer>
+ <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 
 </body>
 </html>
