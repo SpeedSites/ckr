@@ -46,17 +46,17 @@
 
   <style>
     :root {
-      --bg: #09090b;
-      --surface: #18181b;
-      --surface-light: #fafafa;
-      --card: #ffffff;
-      --primary: #facc15;
-      --primary-hover: #fde047;
-      --yellow-deep: #eab308;
-      --text: #09090b;
+      --black: #09090b;
+      --charcoal: #141417;
+      --panel: #1e1e24;
+      --light: #f4f4f5;
+      --white: #ffffff;
+      --yellow: #facc15;
+      --yellow-hover: #fde047;
+      --yellow-dark: #ca8a04;
+      --text: #18181b;
       --muted: #52525b;
       --border: #e4e4e7;
-      --radius: 12px;
     }
 
     * {
@@ -71,7 +71,7 @@
     }
 
     body {
-      background: var(--surface-light);
+      background: var(--white);
       color: var(--text);
       line-height: 1.55;
     }
@@ -86,30 +86,29 @@
       font-size: 0.85rem;
       font-weight: 600;
       text-decoration: none;
-      border-bottom: 2px solid var(--primary);
+      border-bottom: 2px solid var(--yellow);
       position: sticky;
       top: 0;
       z-index: 1000;
     }
 
     .speedsites-banner span {
-      color: var(--primary);
+      color: var(--yellow);
       text-decoration: underline;
     }
 
     .container {
       width: 100%;
-      max-width: 960px;
+      max-width: 1020px;
       margin: 0 auto;
-      padding: 0 18px;
+      padding: 0 20px;
     }
 
-    /* Header / Nav */
+    /* Top Nav */
     header {
-      background: var(--bg);
-      color: #ffffff;
-      padding: 14px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      background: var(--white);
+      border-bottom: 3px solid var(--black);
+      padding: 12px 0;
     }
 
     .nav-wrap {
@@ -122,395 +121,469 @@
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      font-size: 1.15rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: #ffffff;
+      gap: 12px;
       text-decoration: none;
+      color: var(--black);
     }
 
     .brand img {
-      width: 42px;
-      height: 42px;
-      border-radius: 8px;
-      background: #ffffff;
+      width: 48px;
+      height: 48px;
       object-fit: contain;
-      padding: 2px;
-      border: 2px solid var(--primary);
+      border-radius: 6px;
     }
 
-    .brand span {
-      color: var(--primary);
+    .brand-text strong {
+      display: block;
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
     }
 
-    .nav-cta {
-      background: var(--primary);
-      color: #09090b;
+    .brand-text small {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .nav-links a.nav-item {
+      display: none;
+      color: var(--text);
       text-decoration: none;
-      padding: 9px 15px;
-      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .nav-phone {
+      background: var(--black);
+      color: var(--yellow);
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 6px;
       font-weight: 800;
       font-size: 0.9rem;
       white-space: nowrap;
-      transition: background 0.15s ease;
     }
 
-    .nav-cta:hover {
-      background: var(--primary-hover);
-    }
-
-    /* Hero */
+    /* Split Hero */
     .hero {
-      background: linear-gradient(135deg, #000000 0%, #18181b 100%);
-      color: #ffffff;
-      padding: 46px 0 52px;
+      background: var(--black);
+      color: var(--white);
+      padding: 48px 0 54px;
+      border-bottom: 5px solid var(--yellow);
     }
 
-    .badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
     }
 
-    .badge {
+    .eyebrow {
       display: inline-block;
-      background: rgba(255, 255, 255, 0.08);
-      color: #e4e4e7;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-
-    .badge-yellow {
-      background: rgba(250, 204, 21, 0.16);
-      color: var(--primary);
-      border: 1px solid rgba(250, 204, 21, 0.45);
+      background: var(--yellow);
+      color: var(--black);
+      font-weight: 900;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 14px;
     }
 
     .hero h1 {
-      font-size: 2rem;
-      line-height: 1.16;
-      font-weight: 800;
-      margin-bottom: 12px;
+      font-size: 2.15rem;
+      font-weight: 900;
+      line-height: 1.12;
+      margin-bottom: 14px;
       letter-spacing: -0.02em;
     }
 
     .hero p {
       color: #d4d4d8;
       font-size: 1.05rem;
-      max-width: 640px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
-    .btn-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 16px;
+    .hero-checks {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #f4f4f5;
     }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px 20px;
-      border-radius: 10px;
+    .hero-checks li::before {
+      content: "✓ ";
+      color: var(--yellow);
+      font-weight: 900;
+    }
+
+    /* Hero Action Card */
+    .hero-card {
+      background: var(--charcoal);
+      border: 2px solid var(--yellow);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .hero-card-rating {
+      color: var(--yellow);
       font-weight: 800;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .hero-card h2 {
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+    }
+
+    .hero-card p {
+      font-size: 0.92rem;
+      color: #a1a1aa;
+      margin-bottom: 18px;
+    }
+
+    .btn-block {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 14px 18px;
+      border-radius: 8px;
+      font-weight: 900;
       font-size: 1rem;
       text-decoration: none;
-      text-align: center;
-      flex: 1 1 220px;
-      transition: background 0.15s ease;
+      margin-bottom: 10px;
     }
 
-    .btn-primary {
-      background: var(--primary);
-      color: #09090b;
+    .btn-yellow {
+      background: var(--yellow);
+      color: var(--black);
     }
 
-    .btn-primary:hover {
-      background: var(--primary-hover);
+    .btn-yellow:hover {
+      background: var(--yellow-hover);
     }
 
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.08);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.25);
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
     }
 
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.16);
+    .btn-outline:hover {
+      border-color: var(--yellow);
+      color: var(--yellow);
     }
 
-    .trust-note {
-      font-size: 0.88rem;
-      color: #a1a1aa;
-    }
-
-    /* Stats Strip */
-    .stats-bar {
-      background: #18181b;
-      color: #ffffff;
-      border-top: 1px solid rgba(250, 204, 21, 0.35);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 18px 0;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 14px;
-      text-align: center;
-    }
-
-    .stat-item strong {
+    .hero-card small {
       display: block;
-      font-size: 1.2rem;
-      color: var(--primary);
+      text-align: center;
+      color: #a1a1aa;
+      font-size: 0.8rem;
+      margin-top: 6px;
     }
 
-    .stat-item span {
-      font-size: 0.82rem;
-      color: #d4d4d8;
+    /* Asymmetrical Featured Gallery */
+    .showcase-section {
+      padding: 52px 0;
+      background: var(--light);
     }
 
-    /* Sections */
-    section {
-      padding: 44px 0;
+    .section-header {
+      margin-bottom: 26px;
     }
 
-    .section-title {
-      font-size: 1.55rem;
-      font-weight: 800;
-      margin-bottom: 6px;
+    .section-tag {
+      color: var(--yellow-dark);
+      font-weight: 900;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .section-header h2 {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: var(--black);
       letter-spacing: -0.02em;
-      color: #09090b;
     }
 
-    .section-sub {
+    .section-header p {
       color: var(--muted);
-      margin-bottom: 24px;
       font-size: 0.98rem;
+      margin-top: 4px;
     }
 
-    /* Services Grid */
-    .grid {
+    .showcase-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--yellow-deep);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-    }
-
-    .card h3 {
-      font-size: 1.08rem;
-      margin-bottom: 8px;
-      color: #09090b;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    /* Photo Gallery */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: 1fr;
       gap: 14px;
     }
 
-    .photo-box {
-      background: #e4e4e7;
-      border-radius: var(--radius);
+    .featured-photo {
+      position: relative;
+      border-radius: 12px;
       overflow: hidden;
-      aspect-ratio: 4 / 3;
-      border: 1px solid var(--border);
+      border: 2px solid var(--black);
+      aspect-ratio: 16 / 10;
     }
 
-    .photo-box img {
+    .featured-photo img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    /* Reviews Box */
-    .review-grid {
+    .photo-caption {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background: rgba(9, 9, 11, 0.88);
+      color: var(--yellow);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .sub-photos {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-      margin-bottom: 24px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
     }
 
-    .review-card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
+    .sub-photo {
+      border-radius: 10px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      border: 1px solid #d4d4d8;
     }
 
-    .stars {
-      color: var(--yellow-deep);
-      font-size: 1rem;
-      letter-spacing: 1px;
-      margin-bottom: 8px;
-    }
-
-    .review-card p {
-      color: #27272a;
-      font-size: 0.94rem;
-      font-style: italic;
-      margin-bottom: 10px;
-    }
-
-    .review-card small {
-      color: #52525b;
-      font-weight: 700;
-    }
-
-    /* Why Us */
-    .about-box {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-top: 4px solid #09090b;
-      border-radius: var(--radius);
-      padding: 24px;
-    }
-
-    .about-box ul {
-      margin-top: 14px;
-      padding-left: 20px;
-      color: var(--muted);
-    }
-
-    .about-box li {
-      margin-bottom: 8px;
-    }
-
-    /* Contact Section */
-    .contact-section {
-      background: var(--bg);
-      color: #ffffff;
-    }
-
-    .contact-section .section-title {
-      color: #ffffff;
-    }
-
-    .contact-section .section-sub {
-      color: #d4d4d8;
-    }
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-      margin-top: 20px;
-    }
-
-    .contact-card {
-      background: var(--surface);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: var(--radius);
-      padding: 20px;
-    }
-
-    .contact-card h3 {
-      font-size: 1rem;
-      color: var(--primary);
-      margin-bottom: 6px;
-    }
-
-    .contact-card p {
-      color: #ffffff;
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    .contact-card a.text-link {
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 0.98rem;
-      font-weight: 600;
+    .sub-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       display: block;
-      margin-bottom: 8px;
-      word-break: break-word;
     }
 
-    .contact-card a.text-link:hover {
+    /* Services List Layout */
+    .services-section {
+      padding: 52px 0;
+      background: var(--white);
+    }
+
+    .service-rows {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .service-row {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 18px;
+      background: var(--light);
+      border-radius: 10px;
+      border-left: 5px solid var(--black);
+    }
+
+    .service-num {
+      background: var(--yellow);
+      color: var(--black);
+      font-weight: 900;
+      font-size: 0.88rem;
+      min-width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .service-row h3 {
+      font-size: 1.06rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: var(--black);
+    }
+
+    .service-row p {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    /* Reviews Banner */
+    .reviews-section {
+      padding: 52px 0;
+      background: var(--charcoal);
+      color: var(--white);
+    }
+
+    .reviews-section .section-header h2 {
+      color: var(--white);
+    }
+
+    .reviews-section .section-header p {
+      color: #a1a1aa;
+    }
+
+    .quotes-wrap {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .quote-box {
+      background: var(--panel);
+      border: 1px solid rgba(250, 204, 21, 0.25);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .quote-stars {
+      color: var(--yellow);
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .quote-box p {
+      font-size: 0.96rem;
+      color: #f4f4f5;
+      margin-bottom: 10px;
+    }
+
+    .quote-box span {
+      font-size: 0.84rem;
+      color: var(--yellow);
+      font-weight: 700;
+    }
+
+    /* Split Contact Section */
+    .contact-section {
+      padding: 52px 0;
+      background: var(--white);
+      border-top: 4px solid var(--yellow);
+    }
+
+    .contact-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .emergency-box {
+      background: var(--black);
+      color: var(--white);
+      padding: 28px;
+      border-radius: 14px;
+      border-bottom: 5px solid var(--yellow);
+    }
+
+    .emergency-box h2 {
+      font-size: 1.65rem;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .emergency-box p {
+      color: #d4d4d8;
+      margin-bottom: 20px;
+      font-size: 0.96rem;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .detail-item {
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .detail-item:last-child {
+      border-bottom: none;
+    }
+
+    .detail-item strong {
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .detail-item a,
+    .detail-item span {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--black);
+      text-decoration: none;
+    }
+
+    .detail-item a:hover {
       text-decoration: underline;
     }
 
-    .action-row {
-      display: flex;
-      gap: 8px;
-    }
-
-    .mini-btn {
-      display: inline-block;
-      padding: 9px 14px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      font-weight: 800;
-      text-decoration: none;
-      text-align: center;
-      flex: 1;
-    }
-
-    .mini-call {
-      background: var(--primary);
-      color: #09090b;
-    }
-
-    .mini-call:hover {
-      background: var(--primary-hover);
-    }
-
-    .mini-text {
-      background: rgba(255, 255, 255, 0.1);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-    }
-
-    .mini-text:hover {
-      background: rgba(255, 255, 255, 0.18);
-    }
-
-    .contact-card small {
-      color: #a1a1aa;
-      font-size: 0.85rem;
-      display: block;
-    }
-
     footer {
-      background: #000000;
+      background: var(--black);
       color: #a1a1aa;
       text-align: center;
-      padding: 22px 16px;
-      font-size: 0.88rem;
+      padding: 20px 16px;
+      font-size: 0.86rem;
     }
 
     footer a {
-      color: var(--primary);
+      color: var(--yellow);
       text-decoration: none;
     }
 
     @media (min-width: 768px) {
+      .nav-links a.nav-item {
+        display: inline-block;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.25fr 0.85fr;
+      }
+
       .hero h1 {
         font-size: 2.75rem;
+      }
+
+      .service-rows {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .quotes-wrap {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .contact-split {
+        grid-template-columns: 1.1fr 0.9fr;
       }
     }
   </style>
@@ -522,177 +595,188 @@
     Live Preview — Made by <span>SpeedSites</span>
   </a>
 
-  <!-- Header -->
+  <!-- White Contrast Header -->
   <header>
     <div class="container nav-wrap">
       <a href="#" class="brand">
         <img src="photo1.jpg" alt="CKR Roofing &amp; Repair logo" />
-        <div>CKR <span>Roofing &amp; Repair</span></div>
+        <div class="brand-text">
+          <strong>CKR ROOFING &amp; REPAIR</strong>
+          <small>New Glasgow &amp; Pictou County, NS</small>
+        </div>
       </a>
-      <a href="#contact" class="nav-cta">Free Estimates</a>
+      <div class="nav-links">
+        <a href="#work" class="nav-item">Our Work</a>
+        <a href="#services" class="nav-item">Services</a>
+        <a href="#reviews" class="nav-item">Reviews</a>
+        <a href="tel:+19029210142" class="nav-phone">(902) 921-0142</a>
+      </div>
     </div>
   </header>
 
-  <!-- Hero -->
+  <!-- 2-Column Split Hero -->
   <section class="hero">
-    <div class="container">
-      <div class="badge-row">
-        <span class="badge badge-yellow">★★★★★ 50+ 5-Star Reviews</span>
-        <span class="badge">24/7 Emergency Repairs • New Glasgow, Stellarton, Westville &amp; Pictou</span>
-      </div>
-      <h1>Roofing Done Right. Quality Built to Last.</h1>
-      <p>
-        Certified metal and asphalt shingle roof replacements, 24-hour emergency leak repairs, rotted wood replacement, fascia, soffits, and siding built to stand up to Nova Scotia's toughest weather.
-      </p>
-      <div class="btn-group">
-        <a href="tel:+19029210142" class="btn btn-primary">Call Jeff: (902) 921-0142</a>
-        <a href="sms:+19029210142?&body=Hi%20Jeff%2C%20I%27d%20like%20a%20free%20roofing%20estimate." class="btn btn-secondary">Text for Free Quote</a>
-      </div>
-      <div class="trust-note">
-        Fully Insured • WCB Covered • BBB A+ Rated • Full Manufacturer Warranties
-      </div>
-    </div>
-  </section>
-
-  <!-- Credibility Bar -->
-  <div class="stats-bar">
-    <div class="container stats-grid">
-      <div class="stat-item">
-        <strong>5.0 ★★★★★</strong>
-        <span>58+ Verified Google &amp; FB Reviews</span>
-      </div>
-      <div class="stat-item">
-        <strong>100+ Years</strong>
-        <span>Combined Crew Experience</span>
-      </div>
-      <div class="stat-item">
-        <strong>BBB A+ Rated</strong>
-        <span>Insured &amp; WCB Covered</span>
-      </div>
-      <div class="stat-item">
-        <strong>Open 24/7</strong>
-        <span>Emergency Storm &amp; Leak Repairs</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Services -->
-  <section id="services">
-    <div class="container">
-      <h2 class="section-title">Our Roofing &amp; Exterior Services</h2>
-      <p class="section-sub">Big or small, every roof gets the same attention to detail and commitment to quality.</p>
-
-      <div class="grid">
-        <div class="card">
-          <h3>Metal Roofing Systems</h3>
-          <p>Exposed-fastener and hidden-fastener steel roofs in textured black, matte black, slate grey, charcoal, and bright red.</p>
-        </div>
-        <div class="card">
-          <h3>Asphalt Shingle Roofing</h3>
-          <p>Full tear-offs and architectural shingle replacements built for high winds, ice, and heavy Nova Scotia snow.</p>
-        </div>
-        <div class="card">
-          <h3>24/7 Emergency Roof Repairs</h3>
-          <p>Rapid storm damage response, leak diagnostics, flashing repairs, and urgent tarping day or night.</p>
-        </div>
-        <div class="card">
-          <h3>Roof Resheets &amp; Rotted Wood</h3>
-          <p>Complete roof deck tear-offs and rotten sheathing replacement so your new roof starts on solid wood.</p>
-        </div>
-        <div class="card">
-          <h3>Fascia, Soffits &amp; Siding</h3>
-          <p>Clean roofline trim, ventilated soffits, fascia boards, and durable exterior siding upgrades.</p>
-        </div>
-        <div class="card">
-          <h3>Skylights, Downspouts &amp; Garages</h3>
-          <p>Watertight skylight installations, downspouts, and complete roofing for cottages, sheds, and detached garages.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Recent Work Photos -->
-  <section id="work" style="background: #ffffff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
-    <div class="container">
-      <h2 class="section-title">Recent Roofing Projects</h2>
-      <p class="section-sub">Real metal and asphalt roofs completed across New Glasgow, Stellarton, Westville, Pictou, Truro &amp; Antigonish.</p>
-
-      <div class="gallery-grid">
-        <div class="photo-box">
-          <img src="photo2.jpg" alt="Metal roof installation in Pictou County by CKR Roofing &amp; Repair" />
-        </div>
-        <div class="photo-box">
-          <img src="photo3.jpg" alt="Textured black steel roof completed in New Glasgow NS by CKR Roofing &amp; Repair" />
-        </div>
-        <div class="photo-box">
-          <img src="photo4.jpg" alt="Asphalt shingle roof replacement by CKR Roofing &amp; Repair" />
-        </div>
-        <div class="photo-box">
-          <img src="photo5.jpg" alt="Exterior fascia, soffit, and roof repair work by CKR Roofing &amp; Repair" />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Reviews & Why Choose Us -->
-  <section id="reviews">
-    <div class="container">
-      <h2 class="section-title">What Local Homeowners Say</h2>
-      <p class="section-sub">Backed by over 50 five-star reviews across Northern Nova Scotia.</p>
-
-      <div class="review-grid">
-        <div class="review-card">
-          <div class="stars">★★★★★</div>
-          <p>"Clear updates from start to finish on material delivery and weather, fair pricing, and the crew left our yard spotless."</p>
-          <small>— Pictou County Homeowner (Google Review)</small>
-        </div>
-        <div class="review-card">
-          <div class="stars">★★★★★</div>
-          <p>"Showed up right on time, replaced rotted roof decking without cutting corners, and finished our new metal roof fast."</p>
-          <small>— New Glasgow Homeowner (Google Review)</small>
-        </div>
-      </div>
-
-      <div class="about-box">
-        <h2 class="section-title">Why Choose CKR Roofing &amp; Repair</h2>
-        <p style="color: var(--muted); margin-top: 6px;">
-          Owned and operated by Jeffrey Richard in Linacy / New Glasgow, our certified crews bring over 100 years of combined roofing experience to every job.
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">BBB A+ Rated • 100+ Years Combined Crew Experience</span>
+        <h1>Roofing Done Right. Quality Built to Last.</h1>
+        <p>
+          Certified metal and asphalt shingle roofing, 24/7 emergency leak repairs, and full roof resheets across New Glasgow, Stellarton, Westville, Pictou, Trenton, Truro &amp; Antigonish.
         </p>
-        <ul>
-          <li><strong>No Shortcuts on Your Roof Deck:</strong> We inspect and replace rotted wood properly before installing new metal or shingles.</li>
-          <li><strong>Transparent Communication:</strong> Honest quotes, clear scheduling updates, and full manufacturer product specs available on request.</li>
-          <li><strong>Protected &amp; Certified:</strong> Fully insured with active WCB coverage, BBB A+ accreditation, and manufacturer warranties.</li>
+        <ul class="hero-checks">
+          <li>Metal &amp; Shingle Roofs</li>
+          <li>24/7 Emergency Repairs</li>
+          <li>Fully Insured &amp; WCB</li>
+          <li>Manufacturer Warranties</li>
         </ul>
       </div>
+
+      <div class="hero-card">
+        <div class="hero-card-rating">★★★★★ 5.0 Rating (58+ Reviews)</div>
+        <h2>Request a Free Roof Estimate</h2>
+        <p>Speak directly with owner Jeffrey Richard—call or text photos of your roof anytime.</p>
+        <a href="tel:+19029210142" class="btn-block btn-yellow">Call Now: (902) 921-0142</a>
+        <a href="sms:+19029210142?&body=Hi%20Jeff%2C%20I%27d%20like%20a%20free%20roofing%20estimate." class="btn-block btn-outline">Text Jeff for a Quote</a>
+        <small>Open 24 Hours • Fast Turnaround • No Shortcuts</small>
+      </div>
     </div>
   </section>
 
-  <!-- Contact -->
-  <section id="contact" class="contact-section">
+  <!-- Featured Showcase Gallery -->
+  <section id="work" class="showcase-section">
     <div class="container">
-      <h2 class="section-title">Get Your Free Roofing Estimate</h2>
-      <p class="section-sub">Call or text 24/7 for quotes, inspections, or emergency roof repairs.</p>
+      <div class="section-header">
+        <span class="section-tag">Recent Projects</span>
+        <h2>Built for Nova Scotia Weather</h2>
+        <p>Real metal and architectural shingle roofs completed by our crew across Pictou County.</p>
+      </div>
 
-      <div class="contact-grid">
-        <div class="contact-card">
-          <h3>Jeffrey Richard — Owner</h3>
-          <p>(902) 921-0142</p>
-          <div class="action-row">
-            <a href="tel:+19029210142" class="mini-btn mini-call">Call 24/7</a>
-            <a href="sms:+19029210142?&body=Hi%20Jeff%2C%20I%27d%20like%20a%20free%20roofing%20estimate." class="mini-btn mini-text">Text</a>
+      <div class="showcase-grid">
+        <div class="featured-photo">
+          <img src="photo3.jpg" alt="Overhead view of new black metal roof completed in Pictou County by CKR Roofing &amp; Repair" />
+          <div class="photo-caption">Featured Project: Full Black Steel Roof System</div>
+        </div>
+        <div class="sub-photos">
+          <div class="sub-photo">
+            <img src="photo2.jpg" alt="Black standing-seam and corrugated steel roof ridge installation by CKR Roofing &amp; Repair" />
+          </div>
+          <div class="sub-photo">
+            <img src="photo4.jpg" alt="Grey architectural shingle roof replacement in Nova Scotia by CKR Roofing &amp; Repair" />
+          </div>
+          <div class="sub-photo">
+            <img src="photo5.jpg" alt="Architectural shingle roof and brick chimney flashing completed by CKR Roofing &amp; Repair" />
           </div>
         </div>
+      </div>
+    </div>
+  </section>
 
-        <div class="contact-card">
-          <h3>Email &amp; Facebook</h3>
-          <a href="mailto:ckr.roofing.repairs@gmail.com" class="text-link">ckr.roofing.repairs@gmail.com</a>
-          <a href="https://www.facebook.com/share/1AXbktwyCE/" target="_blank" rel="noopener" class="text-link" style="color: #facc15; font-size: 0.92rem;">Visit Our Facebook Page &rarr;</a>
+  <!-- Numbered Services List -->
+  <section id="services" class="services-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">What We Do</span>
+        <h2>Complete Roofing &amp; Exterior Services</h2>
+        <p>Big or small, every roof gets the same attention to detail and commitment to quality.</p>
+      </div>
+
+      <div class="service-rows">
+        <div class="service-row">
+          <div class="service-num">01</div>
+          <div>
+            <h3>Metal Roofing Installations</h3>
+            <p>Exposed-fastener and hidden-fastener steel roofs in textured black, matte black, slate grey, charcoal, and bright red.</p>
+          </div>
         </div>
+        <div class="service-row">
+          <div class="service-num">02</div>
+          <div>
+            <h3>Asphalt Shingle Roofing</h3>
+            <p>Full tear-offs and architectural shingle replacements built for high winds, ice, and heavy winter snow loads.</p>
+          </div>
+        </div>
+        <div class="service-row">
+          <div class="service-num">03</div>
+          <div>
+            <h3>24/7 Emergency Leak &amp; Storm Repairs</h3>
+            <p>Day-or-night emergency storm response, leak tracking, chimney flashing repairs, and urgent roof tarping.</p>
+          </div>
+        </div>
+        <div class="service-row">
+          <div class="service-num">04</div>
+          <div>
+            <h3>Roof Resheets &amp; Rotted Wood Replacement</h3>
+            <p>We strip down to the deck and replace rotten sheathing properly so your new roof sits on solid wood.</p>
+          </div>
+        </div>
+        <div class="service-row">
+          <div class="service-num">05</div>
+          <div>
+            <h3>Fascia Boards, Soffits &amp; Siding</h3>
+            <p>Clean roofline trim, ventilated soffits, fascia replacements, and durable exterior siding upgrades.</p>
+          </div>
+        </div>
+        <div class="service-row">
+          <div class="service-num">06</div>
+          <div>
+            <h3>Skylights, Downspouts &amp; Outbuildings</h3>
+            <p>Watertight skylight installs, downspouts, and full roofs for cottages, sheds, and detached garages.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        <div class="contact-card">
-          <h3>Location &amp; Service Area</h3>
-          <p>Linacy / New Glasgow, NS B2H 5C4</p>
-          <small>Serving New Glasgow, Stellarton, Westville, Pictou, Trenton, Truro &amp; Antigonish</small>
+  <!-- Customer Reviews -->
+  <section id="reviews" class="reviews-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">50+ Five-Star Reviews</span>
+        <h2>Trusted by Homeowners Across Northern NS</h2>
+        <p>Backed by 50 five-star Google reviews, 8 five-star Facebook reviews, and an A+ BBB rating.</p>
+      </div>
+
+      <div class="quotes-wrap">
+        <div class="quote-box">
+          <div class="quote-stars">★★★★★</div>
+          <p>"Clear updates from start to finish on material delivery and weather, fair pricing, and the crew left our yard spotless."</p>
+          <span>— Pictou County Homeowner • Verified Google Review</span>
+        </div>
+        <div class="quote-box">
+          <div class="quote-stars">★★★★★</div>
+          <p>"Showed up right on time, replaced rotted roof decking without cutting corners, and finished our new metal roof fast."</p>
+          <span>— New Glasgow Homeowner • Verified Google Review</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Split Contact Footer -->
+  <section id="contact" class="contact-section">
+    <div class="container contact-split">
+      <div class="emergency-box">
+        <h2>Need a Roof Quote or Emergency Repair?</h2>
+        <p>Call or text Jeffrey Richard 24/7 for free estimates, roof inspections, or urgent storm leak repairs across Pictou County, Truro, and Antigonish.</p>
+        <a href="tel:+19029210142" class="btn-block btn-yellow">Call 24/7: (902) 921-0142</a>
+        <a href="sms:+19029210142?&body=Hi%20Jeff%2C%20I%27d%20like%20a%20free%20roofing%20estimate." class="btn-block btn-outline">Send a Text Message</a>
+      </div>
+
+      <div class="contact-details">
+        <div class="detail-item">
+          <strong>Owner &amp; Direct Line</strong>
+          <a href="tel:+19029210142">Jeffrey Richard — (902) 921-0142</a>
+        </div>
+        <div class="detail-item">
+          <strong>Email Estimates</strong>
+          <a href="mailto:ckr.roofing.repairs@gmail.com">ckr.roofing.repairs@gmail.com</a>
+        </div>
+        <div class="detail-item">
+          <strong>Facebook Page</strong>
+          <a href="https://www.facebook.com/share/1AXbktwyCE/" target="_blank" rel="noopener">facebook.com &rarr;</a>
+        </div>
+        <div class="detail-item">
+          <strong>Location &amp; Coverage</strong>
+          <span>Linacy / New Glasgow, NS B2H 5C4 • Serving Pictou County, Truro &amp; Antigonish</span>
         </div>
       </div>
     </div>
@@ -700,7 +784,7 @@
 
   <footer>
     <div class="container">
-      &copy; 2026 CKR Roofing &amp; Repair • New Glasgow, Nova Scotia • <a href="mailto:ckr.roofing.repairs@gmail.com">ckr.roofing.repairs@gmail.com</a>
+      &copy; 2026 CKR Roofing &amp; Repair • Linacy / New Glasgow, Nova Scotia • <a href="mailto:ckr.roofing.repairs@gmail.com">ckr.roofing.repairs@gmail.com</a>
     </div>
   </footer>
 
